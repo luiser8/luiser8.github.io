@@ -1,3 +1,19 @@
+// ============================================================
+// CONFIGURACIÓN: experiencias ocultas
+// Agrega aquí el id de cada experiencia que NO quieras mostrar.
+// Ids disponibles (atributo data-experience en index.html):
+//   cardinal, live, psm, acl, boitas, camin, profesor,
+//   smartWork, avior, satelca, soporte
+// Ejemplo: const HIDDEN_EXPERIENCES = ["cardinal", "soporte"];
+// ============================================================
+const HIDDEN_EXPERIENCES = ["cardinal"];
+
+HIDDEN_EXPERIENCES.forEach((id) => {
+  document
+    .querySelectorAll(`[data-experience="${id}"]`)
+    .forEach((el) => el.remove());
+});
+
 document.addEventListener("DOMContentLoaded", function () {
   // Elementos del DOM
 
