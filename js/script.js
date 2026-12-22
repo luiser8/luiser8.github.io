@@ -6,7 +6,7 @@
 //   smartWork, avior, satelca, soporte
 // Ejemplo: const HIDDEN_EXPERIENCES = ["cardinal", "soporte"];
 // ============================================================
-const HIDDEN_EXPERIENCES = ["cardinal"];
+const HIDDEN_EXPERIENCES = [];
 
 HIDDEN_EXPERIENCES.forEach((id) => {
   document
@@ -153,258 +153,198 @@ document.addEventListener("DOMContentLoaded", function () {
         "intro.title": "Hola, soy Luis Eduardo Rondón",
 
         "intro.subtitle":
-          "Desarrollador de Software con 7+ años de experiencia, especializado en arquitecturas backend con C#/.NET y Node.js/NestJS. Experto en diseñar soluciones escalables (monolitos, escritorio, APIs) y en implementar frontends robustos con React y TypeScript para la entrega de productos completos.",
+          "Desarrollador de Software con 7+ años de experiencia, especializado en C#/.NET (aplicaciones escritorio, monolíticos, APIs) y en Node.js/NestJS (APIs), y en implementar frontends robustos con React y TypeScript para soluciones completas.",
 
         "intro.stacks":
           "Apasionado por la excelencia técnica, la mentoría y la colaboración en equipos de alto rendimiento.",
 
-        // Sección Experiencia
-
+        // Sección Experiencia (según CV)
         "experience.title": "Experiencia",
+        "experience.cardinal.title": "Cardinal Systems",
+        "experience.cardinal.role": "Desarrollador Full Stack (Remoto)",
+        "experience.cardinal.date": "Febrero 2026 – Diciembre 2026",
+        "experience.cardinal.from": "Buenos Aires, Argentina",
+        "experience.cardinal.work1.desc": "Desarrollé funcionalidades del módulo de Onboarding de Ingresantes de una plataforma de RR.HH. (Humanage), construido como microfrontend en Angular (componentes standalone) que se integra con el shell de la plataforma mediante web components compartidos, como la tabla de datos unificada.",
+        "experience.cardinal.work2.desc": "Implementé la búsqueda avanzada de ingresantes con un drawer lateral de filtros (estado del ingresante y de la documentación) y chips de filtros aplicados. La integré con la API REST de candidatos y adapté las acciones masivas para que se apliquen solo a ingresantes activos.",
+        "experience.cardinal.work3.desc": "Desarrollé la exportación de ingresantes a Excel (lista completa, con documentación y seleccionados), habilitada según reglas de elegibilidad que define el backend, con estados de carga y mensajes accesibles.",
+        "experience.cardinal.work4.desc": "Construí la gestión documental de ingresantes: asignación y envío masivo de documentos, notificación de documentación pendiente, grilla de control documental y manejo de ingresantes confidenciales según roles y permisos.",
+        "experience.cardinal.work5.desc": "Migré flujos de la aplicación legada al nuevo frontend sin cambiar la lógica de negocio ni la experiencia de usuario, con interfaz multilenguaje (español, inglés y portugués).",
+        "experience.cardinal.work6.desc": "Mantuve la calidad del código con pruebas unitarias (Vitest) y participé del ciclo de entrega: desarrollo por historias de Jira, revisión de código por Pull Requests en GitHub y pase de funcionalidades de desarrollo a QA en ramas de release, incluida la resolución de conflictos de integración.",
+        "experience.cardinal.badges": [".NET Framework", ".NET Core", "Angular", "TailwindCSS", "MongoDB", "Redis", "SQL Server", "NHibernate", "Docker", "Arquitectura Hexagonal", "Azure Functions", "Microsoft Azure", "Claude"],
+        "experience.live.title": "LiveLify / Método Libre",
+        "experience.live.role": "Desarrollador Full Stack – Freelance (Remoto)",
+        "experience.live.date": "Junio 2025 – Enero 2026",
+        "experience.live.from": "Santiago, Chile",
+        "experience.live.work1.desc": "Diseñé e implementé una API REST para un sistema de gestión de metas personales, estructurado en 6 áreas clave de vida (Desarrollo personal, Profesional, Salud, Finanzas, Familia, Pareja). Utilicé Node.js con NestJS, PostgreSQL, Prisma ORM y Arquitectura Hexagonal para garantizar código limpio, mantenible y escalable.",
+        "experience.live.work2.desc": "Desarrollé desde cero una aplicación web Frontend intuitiva en React y TailwindCSS, permitiendo a los usuarios crear proyectos, definir metas y visualizar su progreso de forma gráfica, con una lógica de negocio centralizada en la API para futura extensión a móvil.",
+        "experience.live.work3.desc": "Creé el landing page de ventas del servicio, incluyendo presentación del producto, planes de precios e instrucciones de uso, utilizando React y TailwindCSS.",
+        "experience.live.work4.desc": "Lideré el despliegue y la infraestructura, configurando la implementación en múltiples entornos mediante Google Cloud Services (GCP) y gestionando la configuración de dominios.",
+        "experience.live.work5.desc": "Administré los recursos de GCP: permisos y cuentas de servicio (IAM), base de datos en Cloud SQL con backups automáticos, secretos, monitoreo y logs, y control de costos con presupuestos y alertas de facturación.",
+        "experience.live.badges": ["Node.js", "NestJS", "React", "TailwindCSS", "PostgreSQL", "Prisma", "Docker", "Arquitectura Hexagonal", "Google Cloud Platform (GCP)"],
+        "experience.psm.title": "Instituto Universitario Politécnico Santiago Mariño",
+        "experience.psm.role": "Técnico IT y Desarrollador Full Stack – Freelance (Híbrido)",
+        "experience.psm.date": "Noviembre 2022 – Abril 2025",
+        "experience.psm.from": "Barcelona, Venezuela",
+        "experience.psm.work1.desc": "Desarrollé y unifiqué la web oficial de la Universidad, centralizando el contenido de todas sus extensiones nacionales e implementando un panel de gestión interna para facilitar la administración del contenido. Tecnologías: React, TailwindCSS.",
+        "experience.psm.work2.desc": "Creé una aplicación de gestión administrativa local para control de caja, reportes, inscripción de estudiantes y asignación de cuotas, optimizando procesos internos. Tecnologías: C# (.NET Framework), React, SQL Server.",
+        "experience.psm.work3.desc": "Desarrollé una aplicación monolítica local para la consulta académica estudiantil (notas, historial, horarios), mejorando el acceso a la información. Tecnologías: C#, MVC (.NET Framework), SQL Server.",
+        "experience.psm.work4.desc": "Implementé el Sistema Integrado de Gestión Bibliotecaria (SIGB) de la Universidad, con catálogo en línea, registro de usuarios, control de préstamos, devoluciones y reservas, inventario del material y reportes de uso, lo que modernizó la administración de la biblioteca. Tecnologías: C# (.NET), React, SQL Server.",
+        "experience.psm.work5.desc": "Desarrollé la plataforma de pagos en línea para estudiantes (cuotas, inscripciones y aranceles), integrada con una pasarela de pago y con el sistema administrativo para conciliar los pagos y actualizar el estado de cuenta de forma automática. Tecnologías: C# (.NET), React, SQL Server.",
+        "experience.psm.work6.desc": "Ejecuté funciones de Soporte Técnico IT y DBA, optimizando procesos en SQL Server y brindando asistencia en la administración de servidores locales (Active Directory, Proxy, File Server).",
+        "experience.psm.badges": ["C#", ".NET Framework", "React", "SQL Server", "MVC", "TailwindCSS", "Active Directory"],
+        "experience.acl.title": "ACL - ACHS",
+        "experience.acl.role": "Desarrollador Full Stack (Remoto)",
+        "experience.acl.date": "Octubre 2021 – Marzo 2025",
+        "experience.acl.from": "Santiago, Chile",
+        "experience.acl.work1.desc": "Colaboré en el desarrollo y mantenimiento de tres plataformas web críticas para la gestión de servicios de salud, impactando a más de 1,000 empresas y 5,000 usuarios.",
+        "experience.acl.work2.desc": "Migré con éxito una aplicación principal de .NET Core 3.1 a .NET 8, implementando nuevos requerimientos y mejorando la eficiencia general del sistema.",
+        "experience.acl.work3.desc": "Participé en el diseño e implementación de un sistema unificado de sesiones y roles (ACHS Virtual) utilizando una arquitectura de microservicios con patrón BFF.",
+        "experience.acl.work4.desc": "Brindé soporte y mantenimiento continuo a un portafolio de aplicaciones corporativas dentro del equipo ACHS Mantención.",
+        "experience.acl.work5.desc": "Establecí prácticas en Azure DevOps en 2 proyectos (SEL), utilizando Azure DevOps CI/CD y Docker para despliegues automatizados y consistentes.",
+        "experience.acl.work6.desc": "Aseguré la calidad, seguridad y rendimiento del software mediante optimización de consultas SQL, análisis de ciberseguridad, revisiones de código con SonarQube, y la implementación de pruebas unitarias y de integración.",
+        "experience.acl.badges": [".NET (Core/8)", "TypeScript", "NestJS", "React", "SQL Server", "Azure DevOps (CI/CD)", "Docker", "SonarQube"],
+        "experience.boitas.title": "Boitas.com",
+        "experience.boitas.role": "Desarrollador Full Stack (Remoto)",
+        "experience.boitas.date": "Mayo 2021 – Octubre 2021",
+        "experience.boitas.from": "Ciudad de México, México",
+        "experience.boitas.work1.desc": "Colaboré en el desarrollo y mejora de una plataforma de e-commerce integrada (Web Boitas.com), abarcando el frontend de compras/reservas/pagos y su correspondiente sistema de back-office para administración, configuración y gestión de sesiones.",
+        "experience.boitas.work2.desc": "Optimicé el rendimiento de búsquedas implementando Elasticsearch para manejar grandes volúmenes de datos de manera eficiente.",
+        "experience.boitas.work3.desc": "Mejoré significativamente el sistema de notificaciones al rediseñar el servicio de envío de emails, implementando una cola de mensajería e integrando SendGrid para aumentar la eficiencia y confiabilidad de las comunicaciones automatizadas.",
+        "experience.boitas.badges": ["Node.js", "Vue.js", "GraphQL", "MongoDB", "Elasticsearch", "SendGrid"],
+        "experience.camin.title": "Camin Global",
+        "experience.camin.role": "Desarrollador FrontEnd – Freelance (Híbrido)",
+        "experience.camin.date": "Enero 2021 – Marzo 2022",
+        "experience.camin.from": "Lechería, Venezuela",
+        "experience.camin.work1.desc": "Lideré el desarrollo integral del sitio web oficial de MRW, desde el diseño hasta la implementación, incluyendo la funcionalidad central de seguimiento de envíos nacionales y la presentación gráfica de información corporativa y servicios.",
+        "experience.camin.work2.desc": "Utilicé Vue.js y Nuxt.js para construir una aplicación web moderna, optimizada para rendimiento y experiencia de usuario.",
+        "experience.camin.work3.desc": "Realicé optimizaciones clave de rendimiento, como la compresión de imágenes y reducción del tamaño de archivos, logrando una mejora significativa en la velocidad de carga del sitio web.",
+        "experience.camin.work4.desc": "Integré y configuré la API del sistema de rastreo de envíos para la funcionalidad central del sitio.",
+        "experience.camin.work5.desc": "Gestioné el despliegue completo en producción mediante el proveedor GoDaddy, configurando el servidor e instalando tanto el frontend (de mi desarrollo) como el backend y la base de datos MySQL.",
+        "experience.camin.badges": ["Vue.js", "Nuxt.js", "MySQL", "GoDaddy"],
+        "experience.avior.title": "Avior Airlines",
+        "experience.avior.role": "Desarrollador Full Stack (Presencial)",
+        "experience.avior.date": "Noviembre 2017 – Julio 2022",
+        "experience.avior.from": "Barcelona, Venezuela",
+        "experience.avior.work1.desc": "Contribuí al desarrollo de la web oficial de Avior Airlines, enfocado en la funcionalidad de reserva/compra de boletos y la integración de APIs con el proveedor SABRE. Desarrollé completamente el servicio de reembolso de boletos.",
+        "experience.avior.work2.desc": "Configuré un servidor HTTPS y FTP para el desarrollo del proyecto web oficial, usando Ubuntu Server en AWS EC2.",
+        "experience.avior.work3.desc": "Desarrollé de forma independiente la aplicación móvil \"Avior Calificaciones\", permitiendo a los usuarios evaluar su satisfacción con el servicio de la aerolínea.",
+        "experience.avior.work4.desc": "Colaboré en el desarrollo de una aplicación gráfica de gestión ejecutiva para la presidencia, diseñada para consolidar y visualizar reportes de todos los departamentos en tiempo real, facilitando la toma de decisiones informadas.",
+        "experience.avior.work5.desc": "Integré capacidades en tiempo real al sitio web mediante la implementación de APIs del proveedor SABRE, luego de una capacitación especializada, para gestionar datos de vuelos, estaciones de servicio y web check-in.",
+        "experience.avior.badges": ["C#", ".NET Framework", "SQL Server", "React", "Ionic", "MVC", "SABRE API"],
+        "experience.smartWork.title": "SmartWork",
+        "experience.smartWork.role": "Desarrollador Full Stack (Remoto)",
+        "experience.smartWork.date": "Abril 2020 – Enero 2021",
+        "experience.smartWork.from": "Quito, Ecuador",
+        "experience.smartWork.work1.desc": "Desarrollé una API REST para gestionar las adquisiciones de clientes y negocios, asignando locales y herramientas. Tecnologías: C#, .NET Framework, SQL Server.",
+        "experience.smartWork.work2.desc": "Creé una plataforma web de back-office para la administración centralizada de usuarios, locales y catálogos de productos, optimizando la gestión operativa. Tecnologías: C# (.NET Framework), SQL Server, React.",
+        "experience.smartWork.work3.desc": "Desarrollé una aplicación móvil integral para soportar las operaciones logísticas y de ventas, centralizando el acceso a datos y herramientas críticas para el personal en campo y gerentes. Tecnologías: React Native.",
+        "experience.smartWork.badges": ["C#", ".NET Framework", "SQL Server", "React", "React Native"],
+        "experience.satelca.title": "Satélites y Telecomunicaciones (Satelca)",
+        "experience.satelca.role": "Desarrollador BackEnd (Presencial)",
+        "experience.satelca.date": "Mayo 2017 – Noviembre 2017",
+        "experience.satelca.from": "Lechería, Venezuela",
+        "experience.satelca.work1.desc": "Diseñé y desarrollé librerías especializadas para la comunicación GPS con dispositivos importados, creando un sistema de rastreo vehicular homogéneo que optimizó el rendimiento de la flota y permitió su distribución como un servicio comercial. Tecnologías: Telefonía GSM (Digitel), C#, SQL Server.",
+        "experience.satelca.work2.desc": "Lideré el desarrollo e implementación completa de un sistema administrativo interno para gestión de cobranza y facturación, planificando su arquitectura y ejecutando la implementación desde cero. Tecnologías: C#, .NET Framework, SQL Server.",
+        "experience.satelca.badges": ["C#", ".NET Framework", "SQL Server", "Telefonía GSM (Digitel)"],
+        "experience.profesor.title": "Profesor de programación en Programate",
+        "experience.profesor.role": "Profesor de PHP, JavaScript, CSS y React (Presencial)",
+        "experience.profesor.date": "Febrero 2020 – Diciembre 2022",
+        "experience.profesor.from": "Puerto La Cruz, Venezuela",
+        "experience.profesor.work1.desc": "Diseñé e impartí cursos de nivel básico e intermedio en PHP, JavaScript, CSS y React.",
+        "experience.profesor.work2.desc": "Enfoqué la formación en proporcionar a los estudiantes una comprensión sólida de la programación backend con PHP y la capacidad de construir aplicaciones web completas utilizando este stack tecnológico.",
+        "experience.profesor.badges": ["PHP", "JavaScript", "CSS", "React"],
+        "experience.soporte.title": "Instituto Universitario de Tecnología Antonio José de Sucre",
+        "experience.soporte.role": "Jefe de Soporte IT / Técnico de Sistemas (Presencial)",
+        "experience.soporte.date": "Marzo 2008 – Mayo 2017",
+        "experience.soporte.from": "Puerto La Cruz, Venezuela",
+        "experience.soporte.work1.desc": "Gestioné y ejecuté soporte técnico integral a nivel local y remoto para usuarios, equipos (laboratorios), redes y servidores, realizando mantenimiento preventivo y correctivo de toda la infraestructura tecnológica.",
+        "experience.soporte.work2.desc": "Evolucioné al rol de Jefe de Soporte IT, ampliando mis responsabilidades al soporte de aplicaciones administrativas y académicas críticas para todas las sedes y extensiones regionales de la institución.",
+        "experience.soporte.work3.desc": "Diseñé y dicté capacitaciones especializadas a nivel de servidores, centradas en la implementación y administración de Active Directory en Windows Server 2012 R2.",
+        "experience.soporte.badges": ["Windows Server 2012 R2", "Active Directory", "Redes"],
+
+        // Habilidades (según CV)
+        "skills.title": "Habilidades Técnicas",
+        "skills.cat1.title": "Tecnologías Principales",
+        "skills.cat1.row1.label": "Lenguajes & Backend Principal",
+        "skills.cat1.row1.badges": ["C#", ".NET Framework", ".NET Core / .NET"],
+        "skills.cat1.row2.label": "Stack Secundario (JavaScript/TypeScript)",
+        "skills.cat1.row2.badges": ["JavaScript", "TypeScript", "Node.js", "NestJS"],
+        "skills.cat2.title": "Frontend & Fullstack",
+        "skills.cat2.row1.label": "Frameworks/Librerías",
+        "skills.cat2.row1.badges": ["Angular", "React", "Vue.js"],
+        "skills.cat2.row2.label": "Arquitectura Frontend",
+        "skills.cat2.row2.badges": ["Microfrontends", "Web Components"],
+        "skills.cat2.row3.label": "UI & Estilos",
+        "skills.cat2.row3.badges": ["TailwindCSS", "Bootstrap", "Chakra UI", "MUI (Material UI)", "Angular Material"],
+        "skills.cat3.title": "Inteligencia Artificial & LLMs",
+        "skills.cat3.row1.label": "Integraciones con IA",
+        "skills.cat3.row1.badges": ["APIs de LLMs (OpenAI, Anthropic Claude, Google Gemini)", "Function Calling / Tool Use", "Prompt Engineering"],
+        "skills.cat3.row2.label": "RAG (Retrieval-Augmented Generation)",
+        "skills.cat3.row2.badges": ["Embeddings", "Búsqueda semántica", "Chunking de documentos"],
+        "skills.cat3.row3.label": "Bases de Datos Vectoriales",
+        "skills.cat3.row3.badges": ["pgvector (PostgreSQL)"],
+        "skills.cat3.row4.label": "Frameworks",
+        "skills.cat3.row4.badges": ["LangChain", "Semantic Kernel (.NET)"],
+        "skills.cat3.row5.label": "Chatbots & Agentes",
+        "skills.cat3.row5.badges": ["Asistentes conversacionales con memoria de contexto", "Agentes con herramientas", "MCP (Model Context Protocol)"],
+        "skills.cat3.row6.label": "Desarrollo asistido por IA",
+        "skills.cat3.row6.badges": ["Claude Code", "GitHub Copilot"],
+        "skills.cat4.title": "Bases de Datos & ORM",
+        "skills.cat4.row1.label": "SQL",
+        "skills.cat4.row1.badges": ["SQL Server", "MySQL", "PostgreSQL", "SQLite"],
+        "skills.cat4.row2.label": "NoSQL & Cache",
+        "skills.cat4.row2.badges": ["MongoDB", "Redis"],
+        "skills.cat4.row3.label": "Vectoriales",
+        "skills.cat4.row3.badges": ["pgvector", "Pinecone", "ChromaDB"],
+        "skills.cat4.row4.label": "ORM/Herramientas",
+        "skills.cat4.row4.badges": ["Entity Framework", "NHibernate", "Dapper", "Prisma", "GraphQL", "TypeORM", "SQLAlchemy"],
+        "skills.cat5.title": "Ecosistemas Adicionales",
+        "skills.cat5.row1.label": "Python",
+        "skills.cat5.row1.badges": ["Flask", "FastAPI"],
+        "skills.cat6.title": "Cloud, DevOps & Infraestructura",
+        "skills.cat6.row1.label": "Cloud Platforms",
+        "skills.cat6.row1.badges": ["Google Cloud Platform (GCP)", "Azure DevOps", "AWS EC2", "Render", "Netlify"],
+        "skills.cat6.row2.label": "Servicios de IA en la nube",
+        "skills.cat6.row2.badges": ["Azure OpenAI", "Google Vertex AI"],
+        "skills.cat6.row3.label": "CI/CD & Despliegue",
+        "skills.cat6.row3.badges": ["Azure Pipelines", "GitHub Actions", "Docker"],
+        "skills.cat6.row4.label": "OS",
+        "skills.cat6.row4.badges": ["Linux"],
+        "skills.cat6.row5.label": "Calidad",
+        "skills.cat6.row5.badges": ["SonarQube / SonarCloud"],
+        "skills.cat6.row6.label": "Observabilidad & Trazabilidad",
+        "skills.cat6.row6.badges": ["OpenTelemetry", "Grafana", "Azure Application Insights", "Dynatrace"],
+        "skills.cat7.title": "Metodologías & Prácticas",
+        "skills.cat7.row1.label": "Arquitecturas",
+        "skills.cat7.row1.badges": ["Hexagonal", "DDD", "Microfrontends"],
+        "skills.cat7.row2.label": "Pruebas",
+        "skills.cat7.row2.badges": ["Unitarias (Vitest, Jest, xUnit)", "Integración", "E2E"],
+        "skills.cat7.row3.label": "Buenas Prácticas",
+        "skills.cat7.row3.badges": ["Revisión de Código", "Optimización de Rendimiento", "Análisis de Ciberseguridad", "Feature Flags"],
+
+        // Sección Experiencia
 
         // Cardinal
 
-        "experience.cardinal.title": "Cardinal Systems / Humanage",
-
-        "experience.cardinal.role":
-          "Desarrollador .NET - Tiempo completo (Remoto)",
-
-        "experience.cardinal.date": "Mayo 2026 – Actualidad",
-
-        "experience.cardinal.from": "Buenos Aires, Argentina",
-
-        "experience.cardinal.work1.desc":
-          "Contribuyo al desarrollo y mantenimiento de una plataforma empresarial de recursos humanos y gestión documental, impactando directamente en la optimización de procesos internos y en la experiencia de los usuarios finales.",
-
-        "experience.cardinal.work2.desc":
-          "Participé en la evolución de soluciones de formularios dinámicos, incorporando nuevas capacidades que agilizaron la captura, validación y trazabilidad de información a lo largo de distintos procesos de negocio.",
-
-        "experience.cardinal.work3.desc":
-          "Reforcé los mecanismos de protección y acceso a documentos sensibles, elevando los estándares de control y garantizando la integridad y confidencialidad de la información corporativa.",
-
-        "experience.cardinal.work4.desc":
-          "Colaboré en el diseño e implementación de servicios orientados a ciberseguridad, integrando capacidades que fortalecieron la protección de aplicaciones y activos digitales de la organización.",
-
-        "experience.cardinal.work5.desc":
-          "Participé activamente en la construcción de nuevos productos, trabajando junto a equipos multidisciplinarios para transformar requerimientos de negocio en soluciones de alto valor para los clientes.",
-
         // LiveLify
-
-        "experience.live.title": "LiveLify / Método Libre",
-
-        "experience.live.role": "Desarrollador Full Stack - Freelance (Remoto)",
-
-        "experience.live.date": "Junio 2025 – Enero 2026",
-
-        "experience.live.from": "Santiago, Chile",
-
-        "experience.live.work1.desc":
-          "Diseñé y desarrollé desde cero el núcleo del producto: una API que sustenta toda la lógica de negocio de la plataforma. Apliqué principios de diseño avanzados para garantizar que el sistema fuera mantenible, desacoplado y preparado para escalar con el crecimiento del negocio.",
-
-        "experience.live.work2.desc":
-          "Lideré las decisiones de arquitectura del frontend, asegurando una experiencia de usuario fluida y coherente. La separación clara de responsabilidades entre capas dejó el camino abierto para el desarrollo futuro de una aplicación móvil.",
-
-        "experience.live.work3.desc":
-          "Desarrollé el landing page orientado a ventas, priorizando la conversión, el rendimiento y la visibilidad en buscadores. El resultado fue una página rápida, accesible y optimizada para campañas de adquisición.",
-
-        "experience.live.work4.desc":
-          "Definí y ejecuté la estrategia completa de infraestructura y despliegue en la nube, automatizando entornos, gestionando dominios y estableciendo flujos de entrega que garantizan consistencia y confiabilidad en cada release.",
 
         // ACL - ACHS
 
-        "experience.acl.title": "ACL - ACHS",
-
-        "experience.acl.role":
-          "Desarrollador Full Stack - Tiempo completo (Remoto)",
-
-        "experience.acl.date": "Octubre 2021 – Marzo 2025",
-
-        "experience.acl.from": "Santiago, Chile",
-
-        "experience.acl.work1.desc":
-          "Lideré la evolución de una plataforma crítica de agendamiento médico utilizada por más de 1.000 empresas y 5.000 usuarios. Mi principal logro fue dirigir la migración completa a la versión más reciente del framework, lo que mejoró significativamente el rendimiento, redujo la deuda técnica y permitió adoptar una infraestructura de entrega continua robusta.",
-
-        "experience.acl.work2.desc":
-          "Optimicé la integración con el proveedor externo de datos de pacientes, mejorando la gestión de respuestas y el control de errores. El resultado fue una reducción notable de fallos no controlados y una mayor confiabilidad del sistema ante escenarios adversos.",
-
-        "experience.acl.work3.desc":
-          "Desarrollé componentes de interfaz para la gestión de citas médicas y reservas, y lideré iniciativas de mejora de calidad en el código base, elevando su mantenibilidad y reduciendo la deuda técnica acumulada.",
-
-        "experience.acl.work4.desc":
-          "Identifiqué y resolví problemas críticos de rendimiento en los pipelines de integración continua, logrando reducir los tiempos de ejecución y mejorar la estabilidad de los procesos de entrega.",
-
-        "experience.acl.work5.desc":
-          "Contribuí al diseño e implementación del sistema unificado de identidad corporativa (ACHS Virtual), basado en una arquitectura de microservicios. Fui responsable de los servicios que centralizaron la autenticación y autorización para toda la organización, garantizando seguridad y escalabilidad.",
-
-        "experience.acl.work6.desc":
-          "Como parte del equipo de mantención, diagnostiqué y resolví problemas complejos en aplicaciones corporativas críticas. Ejecuté optimizaciones profundas en consultas de base de datos y refactoricé módulos legacy, mejorando la estabilidad y los tiempos de respuesta.",
-
-        "experience.acl.work7.desc":
-          "Establecí y verifiqué el cumplimiento de estándares de calidad de software. Diseñé estrategias de pruebas, implementé análisis de código estático y conduje revisiones de código enfocadas en seguridad y rendimiento, elevando la robustez general del software entregado.",
-
         // Politécnico Santiago Mariño
-
-        "experience.psm.title":
-          "Instituto Universitario Politécnico Santiago Mariño",
-
-        "experience.psm.role":
-          "Técnico IT & Desarrollador Full Stack - Freelance (Híbrido)",
-
-        "experience.psm.date": "Noviembre 2022 – Abril 2025",
-
-        "experience.psm.from": "Barcelona, Venezuela",
-
-        "experience.psm.work1.desc":
-          "Diseñé y lideré el desarrollo del nuevo portal unificado de la universidad, implementando un sistema de gestión de contenido interno que permite a cada extensión administrar su información de forma autónoma, con coherencia visual en toda la plataforma.",
-
-        "experience.psm.work2.desc":
-          "Concebí y construí una suite administrativa para la gestión financiera y académica, automatizando procesos críticos como inscripciones, control de caja y asignación de cuotas que antes requerían intervención manual.",
-
-        "experience.psm.work3.desc":
-          "Actúo como administrador de bases de datos y sistemas, optimizando procesos de datos y gestionando la infraestructura institucional. Garantizo la alta disponibilidad de los servicios y brindo soporte técnico especializado.",
-
-        "experience.psm.work4.desc":
-          "Desarrollé una aplicación de consulta académica para la red local, que permite a los estudiantes acceder a notas, horarios e historial académico de forma rápida y confiable sin depender de conectividad externa.",
-
-        "experience.psm.work5.desc":
-          "Ejecuté funciones de soporte técnico avanzado y administración de bases de datos, optimizando procesos críticos y brindando asistencia en la gestión de la infraestructura de servidores locales.",
 
         // Boitas.com
 
-        "experience.boitas.title": "Boitas.com",
-
-        "experience.boitas.role":
-          "Desarrollador Full Stack - Tiempo completo (Remoto)",
-
-        "experience.boitas.date": "Mayo 2021 – Octubre 2021",
-
-        "experience.boitas.from": "Ciudad de México, México",
-
-        "experience.boitas.work1.desc":
-          "Desarrollé funcionalidades clave para la plataforma de e-commerce y reservas, incorporando capacidades de búsqueda de alto rendimiento sobre grandes volúmenes de datos que mejoraron sustancialmente la experiencia de los usuarios.",
-
-        "experience.boitas.work2.desc":
-          "Construí el panel de administración interno de la plataforma, creando una interfaz intuitiva con operaciones eficientes para la gestión masiva de órdenes, reservas y configuraciones del sistema.",
-
-        "experience.boitas.work3.desc":
-          "Identifiqué y resolví un cuello de botella crítico en el servicio de notificaciones por email, rediseñando la arquitectura del flujo de envíos para garantizar confiabilidad y escalabilidad ante volúmenes elevados.",
-
         // Camin Global
-
-        "experience.camin.title": "Camin Global",
-
-        "experience.camin.role": "Desarrollador Frontend – Freelance (Híbrido)",
-
-        "experience.camin.date": "Enero 2021 – Marzo 2022",
-
-        "experience.camin.from": "Lechería, Venezuela",
-
-        "experience.camin.work1.desc":
-          "Lideré el desarrollo frontend del sitio web oficial de MRW desde el diseño hasta la implementación, priorizando una experiencia de usuario clara y fluida para el rastreo de envíos y la presentación de servicios.",
-
-        "experience.camin.work2.desc":
-          "Ejecuté una optimización integral del rendimiento web, aplicando técnicas avanzadas de reducción de recursos y reestructurando las integraciones con APIs de rastreo para mejorar la eficiencia y velocidad de respuesta.",
-
-        "experience.camin.work3.desc":
-          "Gestioné el despliegue completo de la solución en producción, desde la configuración del servidor y la base de datos hasta la puesta en línea del frontend, asegurando un lanzamiento estable y funcional.",
 
         // Avior Airlines
 
-        "experience.avior.title": "Avior Airlines",
-
-        "experience.avior.role":
-          "Desarrollador Full Stack - Tiempo completo (Presencial)",
-
-        "experience.avior.date": "Noviembre 2017 – Julio 2022",
-
-        "experience.avior.from": "Barcelona, Venezuela",
-
-        "experience.avior.work1.desc":
-          "Fui responsable clave del sistema de reservas y compra de boletos en el sitio oficial. Diseñé las integraciones con el proveedor global de distribución aérea y desarrollé de forma integral el módulo de reembolsos, un componente crítico y sensible del negocio.",
-
-        "experience.avior.work2.desc":
-          "Configuré y aseguré la infraestructura inicial de desarrollo en la nube, estableciendo los servidores y protocolos de acceso y seguridad que respaldaron el trabajo del equipo técnico.",
-
-        "experience.avior.work3.desc":
-          "Desarrollé de forma integral la aplicación móvil de calificación del servicio, permitiendo a los pasajeros evaluar su experiencia y proporcionando a la aerolínea retroalimentación valiosa en tiempo real.",
-
-        "experience.avior.work4.desc":
-          "Concebí y desarrollé un dashboard ejecutivo de Business Intelligence para la presidencia de la aerolínea, consolidando reportes de todos los departamentos para facilitar la visualización de KPIs y la toma de decisiones estratégicas.",
-
-        "experience.avior.work5.desc":
-          "Participé en la capacitación técnica para la integración con el proveedor global de distribución aérea, adquiriendo el conocimiento necesario para garantizar la comunicación en tiempo real de disponibilidad de vuelos y check-in web.",
-
         // SmartWork
-
-        "experience.smartWork.title": "SmartWork",
-
-        "experience.smartWork.role":
-          "Desarrollador Full Stack - Tiempo completo (Remoto)",
-
-        "experience.smartWork.date": "Abril 2020 – Enero 2021",
-
-        "experience.smartWork.from": "Quito, Ecuador",
-
-        "experience.smartWork.work1.desc":
-          "Diseñé y desarrollé la API central para la gestión de adquisiciones, locales y herramientas de clientes, con foco en contratos claros, operaciones eficientes y facilidad de integración.",
-
-        "experience.smartWork.work2.desc":
-          "Construí una plataforma web de back-office para la administración centralizada de usuarios, locales y catálogos, separando claramente las responsabilidades entre la capa de negocio y la interfaz.",
-
-        "experience.smartWork.work3.desc":
-          "Desarrollé una aplicación móvil para operaciones logísticas y de ventas en campo, centralizando el acceso a datos, herramientas y recursos críticos para mejorar la productividad del personal.",
 
         // Satelca
 
-        "experience.satelca.title": "Satélites y Telecomunicaciones (Satelca)",
-
-        "experience.satelca.role":
-          "Desarrollador Backend - Tiempo completo (Presencial)",
-
-        "experience.satelca.date": "Mayo 2017 – Noviembre 2017",
-
-        "experience.satelca.from": "Lechería, Venezuela",
-
-        "experience.satelca.work1.desc":
-          "Investigué, desarrollé y homologué una solución de comunicación con dispositivos de localización GPS vehicular, permitiendo a la empresa ofrecer un servicio de rastreo confiable y escalable.",
-
-        "experience.satelca.work2.desc":
-          "Realicé el diseño inicial y la planificación técnica de un sistema administrativo de facturación y cobranza, sentando las bases para automatizar procesos financieros clave de la organización.",
-
         // Profesor
 
-        "experience.profesor.title": "Profesor de Programación",
-
-        "experience.profesor.role":
-          "Instructor de PHP, JavaScript, CSS y React - Freelance (Presencial)",
-
-        "experience.profesor.date": "Febrero 2020 – Diciembre 2022",
-
-        "experience.profesor.from": "Puerto La Cruz, Venezuela",
-
-        "experience.profesor.work1.desc":
-          "Diseñé e impartí cursos de nivel básico e intermedio en desarrollo web, adaptando el contenido a distintos perfiles de estudiantes y ritmos de aprendizaje.",
-
-        "experience.profesor.work2.desc":
-          "Enfoqué la formación en brindar una comprensión sólida del desarrollo backend y la capacidad de construir aplicaciones web completas y funcionales, preparando a los estudiantes para el mercado laboral.",
-
         // Soporte IT
-
-        "experience.soporte.title":
-          "Instituto Universitario de Tecnología Antonio José de Sucre",
-
-        "experience.soporte.role":
-          "Jefe de Soporte IT / Arquitecto de Sistemas - Tiempo completo (Presencial)",
-
-        "experience.soporte.date": "Marzo 2008 – Mayo 2017",
-
-        "experience.soporte.from": "Puerto La Cruz, Venezuela",
-
-        "experience.soporte.work1.desc":
-          "Gestioné el soporte técnico integral en múltiples sedes, implementando estrategias de mantenimiento preventivo y correctivo que redujeron los tiempos de inactividad y mejoraron la disponibilidad de los servicios institucionales.",
-
-        "experience.soporte.work2.desc":
-          "Ascendí a liderar el área de soporte, brindando asistencia de nivel avanzado para aplicaciones administrativas y académicas, y capacitando al personal interno en la administración de servidores, fortaleciendo las capacidades del departamento.",
 
         // --- ESPAÑOL (es) ---
 
@@ -459,8 +399,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         "projects.psm.date": "Marzo 2024 - Octubre 2025",
 
-        "experience.psm.from": "Barcelona, Venezuela",
-
         "projects.psm.desc1":
           "Lideré el desarrollo de la web oficial unificada de la universidad, consolidando la presencia de todas sus extensiones en un solo portal con un sistema de gestión que permite a cada sección administrar su contenido de forma autónoma.",
 
@@ -477,8 +415,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "projects.camin.link": "Visitar proyecto",
 
         "projects.camin.date": "Enero 2021 – Marzo 2022",
-
-        "experience.camin.from": "Lechería, Venezuela",
 
         "projects.camin.desc1":
           "Responsable del desarrollo completo del sitio web oficial de MRW, desde el diseño inicial hasta la implementación final, modernizando la presencia digital de la marca con una plataforma funcional y atractiva.",
@@ -499,8 +435,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "projects.avior.link": "Visitar proyecto",
 
         "projects.avior.date": "Noviembre 2017 – Julio 2022",
-
-        "experience.avior.from": "Barcelona, Venezuela",
 
         "projects.avior.desc1":
           "Parte fundamental del equipo de desarrollo del sitio oficial de reserva y compra de boletos, asegurando una experiencia de usuario fluida y segura en cada etapa del proceso.",
@@ -569,327 +503,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Skills
 
-        "skills.title": "Habilidades",
-
-        "skills.cat1.title": "Lenguajes & Backend",
-
-        "skills.cat1.row1.label": "Backend Principal (.NET)",
-
-        "skills.cat1.row1.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          ".NET Core",
-
-          ".NET",
-        ],
-
-        "skills.cat1.row2.label": "Backend Secundario (JS/TS)",
-
-        "skills.cat1.row2.badges": [
-          "JavaScript",
-
-          "TypeScript",
-
-          "Node.js",
-
-          "NestJS",
-        ],
-
-        "skills.cat1.row3.label": "Backend Adicional (Python)",
-
-        "skills.cat1.row3.badges": ["Python", "Flask", "FastAPI"],
-
-        "skills.cat2.title": "Frontend",
-
-        "skills.cat2.row1.label": "Frameworks & Librerías",
-
-        "skills.cat2.row1.badges": ["React", "Vue.js"],
-
-        "skills.cat2.row2.label": "UI & Estilos",
-
-        "skills.cat2.row2.badges": [
-          "TailwindCSS",
-
-          "Bootstrap",
-
-          "Chakra UI",
-
-          "MUI (Material UI)",
-        ],
-
-        "skills.cat3.title": "Bases de Datos & ORM",
-
-        "skills.cat3.row1.label": "SQL",
-
-        "skills.cat3.row1.badges": [
-          "SQL Server",
-
-          "MySQL",
-
-          "PostgreSQL",
-
-          "SQLite",
-        ],
-
-        "skills.cat3.row2.label": "NoSQL & Caché",
-
-        "skills.cat3.row2.badges": ["MongoDB", "Redis"],
-
-        "skills.cat3.row3.label": "ORM & Herramientas",
-
-        "skills.cat3.row3.badges": [
-          "Entity Framework",
-
-          "Dapper",
-
-          "Prisma",
-
-          "TypeORM",
-
-          "SQLAlchemy",
-
-          "GraphQL",
-        ],
-
-        "skills.cat4.title": "Cloud & Infraestructura",
-
-        "skills.cat4.row1.label": "Cloud Platforms",
-
-        "skills.cat4.row1.badges": [
-          "Google Cloud Platform (GCP)",
-
-          "Azure",
-
-          "AWS EC2",
-
-          "Render",
-
-          "Netlify",
-        ],
-
-        "skills.cat4.row2.label": "Observabilidad & Trazabilidad",
-
-        "skills.cat4.row2.badges": [
-          "OpenTelemetry",
-
-          "Grafana",
-
-          "Azure Application Insights",
-
-          "Dynatrace",
-        ],
-
-        "skills.cat5.title": "DevOps & Despliegue",
-
-        "skills.cat5.row1.label": "CI/CD",
-
-        "skills.cat5.row1.badges": ["Azure Pipelines", "Azure DevOps"],
-
-        "skills.cat5.row2.label": "Contenerización",
-
-        "skills.cat5.row2.badges": ["Docker"],
-
-        "skills.cat5.row3.label": "Calidad de Código",
-
-        "skills.cat5.row3.badges": ["SonarQube"],
-
-        "skills.cat5.row4.label": "Sistemas Operativos",
-
-        "skills.cat5.row4.badges": ["Linux"],
-
-        "skills.cat6.title": "Metodologías & Buenas Prácticas",
-
-        "skills.cat6.row1.label": "Arquitecturas",
-
-        "skills.cat6.row1.badges": ["Hexagonal", "DDD"],
-
-        "skills.cat6.row2.label": "Pruebas",
-
-        "skills.cat6.row2.badges": ["Unitarias", "Integración", "E2E"],
-
-        "skills.cat6.row3.label": "Prácticas de Desarrollo",
-
-        "skills.cat6.row3.badges": [
-          "Revisión de Código",
-
-          "Optimización de Rendimiento",
-
-          "Análisis de Ciberseguridad",
-        ],
-
         // Footer
 
         "footer.rights": "Luis Eduardo Rondón. Todos los derechos reservados.",
 
         "tech.label": "Tecnologías:",
-
-        "experience.cardinal.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          ".NET Core",
-
-          "MongoDB",
-
-          "SQL Server",
-
-          "NHibernate",
-
-          "Internet Information Services (IIS)",
-        ],
-
-        "experience.live.badges": [
-          "Node.js",
-
-          "NestJS",
-
-          "React",
-
-          "TailwindCSS",
-
-          "PostgreSQL",
-
-          "Prisma",
-
-          "Docker",
-
-          "Arquitectura Hexagonal",
-
-          "Google Cloud Platform (GCP)",
-
-          "Firebase",
-        ],
-
-        "experience.acl.badges": [
-          "C#",
-
-          ".NET Core",
-
-          "Dapper",
-
-          "TypeScript",
-
-          "Node.js",
-
-          "NestJS",
-
-          "Testing (Xunit, Jest)",
-
-          "React",
-
-          "Chakra UI",
-
-          "SQL Server",
-
-          "PostgreSQL",
-
-          "Azure DevOps (CI/CD)",
-
-          "Docker",
-
-          "SonarQube",
-
-          "SendGrid",
-
-          "SalesForce",
-        ],
-
-        "experience.psm.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "ADO NET",
-
-          "React",
-
-          "SQL Server",
-
-          "MVC",
-
-          "TailwindCSS",
-
-          "Active Directory",
-
-          "IpFire",
-
-          "Windows Server",
-        ],
-
-        "experience.boitas.badges": [
-          "Node.js",
-
-          "Vue.js",
-
-          "GraphQL",
-
-          "MongoDB",
-
-          "Elasticsearch",
-
-          "SendGrid",
-        ],
-
-        "experience.camin.badges": ["Vue.js", "Nuxt.js", "MySQL", "GoDaddy"],
-
-        "experience.avior.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "React",
-
-          "SQL Server",
-
-          "AWS EC2",
-
-          "Ubuntu Server",
-
-          "Ionic",
-
-          "Sabre API",
-        ],
-
-        "experience.smartWork.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "Entity Framework",
-
-          "SQL Server",
-
-          "React",
-
-          "React Native",
-        ],
-
-        "experience.satelca.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "SQL Server",
-
-          "Telefonía GSM (Digitel)",
-
-          "Dispositivos GPS.",
-        ],
-
-        "experience.profesor.badges": ["PHP", "JavaScript", "CSS", "React"],
-
-        "experience.soporte.badges": [
-          "Windows Server",
-
-          "Active Directory",
-
-          "SQL Server",
-
-          "Redes",
-        ],
 
         "projects.glucose.badges": ["Python", "Flask", "PostgreSQL"],
 
@@ -962,255 +580,198 @@ document.addEventListener("DOMContentLoaded", function () {
         "intro.title": "Hello, I'm Luis Eduardo Rondón",
 
         "intro.subtitle":
-          "Software Developer with 7+ years of experience, specializing in backend architectures with C#/.NET and Node.js/NestJS. Expert in designing scalable solutions (monoliths, desktop, APIs) and implementing robust frontends with React and TypeScript for delivering complete products.",
+          "Software Developer with 7+ years of experience, specialized in C#/.NET (desktop applications, monoliths, APIs) and Node.js/NestJS (APIs), and in building robust frontends with React and TypeScript for end-to-end solutions.",
 
         "intro.stacks":
           "Passionate about technical excellence, mentoring, and collaborating in high-performing teams.",
 
-        // Experience Section
-
+        // Sección Experiencia (según CV)
         "experience.title": "Experience",
+        "experience.cardinal.title": "Cardinal Systems",
+        "experience.cardinal.role": "Full Stack Developer (Remote)",
+        "experience.cardinal.date": "February 2026 – December 2026",
+        "experience.cardinal.from": "Buenos Aires, Argentina",
+        "experience.cardinal.work1.desc": "Developed features for the New Hire Onboarding module of an HR platform (Humanage), built as an Angular microfrontend (standalone components) that integrates with the platform shell through shared web components, such as the unified data table.",
+        "experience.cardinal.work2.desc": "Implemented advanced new-hire search with a side filter drawer (new-hire status and documentation status) and applied-filter chips. Integrated it with the candidates REST API and adapted bulk actions so they apply only to active new hires.",
+        "experience.cardinal.work3.desc": "Developed the export of new hires to Excel (full list, with documentation, and selected), enabled according to eligibility rules defined by the backend, with loading states and accessible messages.",
+        "experience.cardinal.work4.desc": "Built new-hire document management: bulk document assignment and sending, pending-documentation notifications, a document control grid, and handling of confidential new hires based on roles and permissions.",
+        "experience.cardinal.work5.desc": "Migrated flows from the legacy application to the new frontend without changing business logic or user experience, with a multilingual interface (Spanish, English and Portuguese).",
+        "experience.cardinal.work6.desc": "Maintained code quality with unit tests (Vitest) and took part in the delivery cycle: development from Jira stories, code review through GitHub Pull Requests, and promotion of features from development to QA on release branches, including resolving integration conflicts.",
+        "experience.cardinal.badges": [".NET Framework", ".NET Core", "Angular", "TailwindCSS", "MongoDB", "Redis", "SQL Server", "NHibernate", "Docker", "Hexagonal Architecture", "Azure Functions", "Microsoft Azure", "Claude"],
+        "experience.live.title": "LiveLify / Método Libre",
+        "experience.live.role": "Full Stack Developer – Freelance (Remote)",
+        "experience.live.date": "June 2025 – January 2026",
+        "experience.live.from": "Santiago, Chile",
+        "experience.live.work1.desc": "Designed and implemented a REST API for a personal goal management system, structured around 6 key life areas (Personal growth, Professional, Health, Finances, Family, Relationship). Used Node.js with NestJS, PostgreSQL, Prisma ORM and Hexagonal Architecture to ensure clean, maintainable and scalable code.",
+        "experience.live.work2.desc": "Built from scratch an intuitive frontend web application with React and TailwindCSS, allowing users to create projects, define goals and visualize their progress graphically, with business logic centralized in the API for a future mobile extension.",
+        "experience.live.work3.desc": "Created the service's sales landing page, including product presentation, pricing plans and usage instructions, using React and TailwindCSS.",
+        "experience.live.work4.desc": "Led deployment and infrastructure, setting up multi-environment deployments on Google Cloud (GCP) and managing domain configuration.",
+        "experience.live.work5.desc": "Managed GCP resources: permissions and service accounts (IAM), a Cloud SQL database with automatic backups, secrets, monitoring and logs, and cost control with budgets and billing alerts.",
+        "experience.live.badges": ["Node.js", "NestJS", "React", "TailwindCSS", "PostgreSQL", "Prisma", "Docker", "Hexagonal Architecture", "Google Cloud Platform (GCP)"],
+        "experience.psm.title": "Santiago Mariño Polytechnic University Institute",
+        "experience.psm.role": "IT Technician & Full Stack Developer – Freelance (Hybrid)",
+        "experience.psm.date": "November 2022 – April 2025",
+        "experience.psm.from": "Barcelona, Venezuela",
+        "experience.psm.work1.desc": "Developed and unified the University's official website, centralizing the content of all its national campuses and implementing an internal management panel to simplify content administration. Technologies: React, TailwindCSS.",
+        "experience.psm.work2.desc": "Created a local administrative management application for cash control, reports, student enrollment and fee assignment, optimizing internal processes. Technologies: C# (.NET Framework), React, SQL Server.",
+        "experience.psm.work3.desc": "Developed a local monolithic application for student academic queries (grades, history, schedules), improving access to information. Technologies: C#, MVC (.NET Framework), SQL Server.",
+        "experience.psm.work4.desc": "Implemented the University's Integrated Library Management System (ILS), with an online catalog, user registration, loan, return and reservation control, material inventory and usage reports, modernizing library administration. Technologies: C# (.NET), React, SQL Server.",
+        "experience.psm.work5.desc": "Developed the online payment platform for students (fees, enrollments and tuition), integrated with a payment gateway and with the administrative system to reconcile payments and update account statements automatically. Technologies: C# (.NET), React, SQL Server.",
+        "experience.psm.work6.desc": "Performed IT Technical Support and DBA duties, optimizing SQL Server processes and assisting in the administration of on-premise servers (Active Directory, Proxy, File Server).",
+        "experience.psm.badges": ["C#", ".NET Framework", "React", "SQL Server", "MVC", "TailwindCSS", "Active Directory"],
+        "experience.acl.title": "ACL - ACHS",
+        "experience.acl.role": "Full Stack Developer (Remote)",
+        "experience.acl.date": "October 2021 – March 2025",
+        "experience.acl.from": "Santiago, Chile",
+        "experience.acl.work1.desc": "Collaborated on the development and maintenance of three critical web platforms for healthcare services management, impacting over 1,000 companies and 5,000 users.",
+        "experience.acl.work2.desc": "Successfully migrated a core application from .NET Core 3.1 to .NET 8, implementing new requirements and improving overall system efficiency.",
+        "experience.acl.work3.desc": "Took part in the design and implementation of a unified sessions and roles system (ACHS Virtual) using a microservices architecture with the BFF pattern.",
+        "experience.acl.work4.desc": "Provided ongoing support and maintenance for a portfolio of corporate applications as part of the ACHS Maintenance team.",
+        "experience.acl.work5.desc": "Established Azure DevOps practices on 2 projects (SEL), using Azure DevOps CI/CD and Docker for automated and consistent deployments.",
+        "experience.acl.work6.desc": "Ensured software quality, security and performance through SQL query optimization, cybersecurity analysis, code reviews with SonarQube, and unit and integration testing.",
+        "experience.acl.badges": [".NET (Core/8)", "TypeScript", "NestJS", "React", "SQL Server", "Azure DevOps (CI/CD)", "Docker", "SonarQube"],
+        "experience.boitas.title": "Boitas.com",
+        "experience.boitas.role": "Full Stack Developer (Remote)",
+        "experience.boitas.date": "May 2021 – October 2021",
+        "experience.boitas.from": "Mexico City, Mexico",
+        "experience.boitas.work1.desc": "Collaborated on the development and improvement of an integrated e-commerce platform (Boitas.com), covering the shopping/booking/payment frontend and its back-office system for administration, configuration and session management.",
+        "experience.boitas.work2.desc": "Optimized search performance by implementing Elasticsearch to efficiently handle large volumes of data.",
+        "experience.boitas.work3.desc": "Significantly improved the notification system by redesigning the email sending service, implementing a message queue and integrating SendGrid to increase the efficiency and reliability of automated communications.",
+        "experience.boitas.badges": ["Node.js", "Vue.js", "GraphQL", "MongoDB", "Elasticsearch", "SendGrid"],
+        "experience.camin.title": "Camin Global",
+        "experience.camin.role": "Frontend Developer – Freelance (Hybrid)",
+        "experience.camin.date": "January 2021 – March 2022",
+        "experience.camin.from": "Lecheria, Venezuela",
+        "experience.camin.work1.desc": "Led the end-to-end development of MRW's official website, from design to implementation, including the core domestic shipment tracking feature and the graphic presentation of corporate information and services.",
+        "experience.camin.work2.desc": "Used Vue.js and Nuxt.js to build a modern web application optimized for performance and user experience.",
+        "experience.camin.work3.desc": "Carried out key performance optimizations, such as image compression and file size reduction, achieving a significant improvement in website load speed.",
+        "experience.camin.work4.desc": "Integrated and configured the shipment tracking system API for the site's core functionality.",
+        "experience.camin.work5.desc": "Managed the full production deployment on GoDaddy, configuring the server and installing the frontend (which I developed) as well as the backend and the MySQL database.",
+        "experience.camin.badges": ["Vue.js", "Nuxt.js", "MySQL", "GoDaddy"],
+        "experience.avior.title": "Avior Airlines",
+        "experience.avior.role": "Full Stack Developer (On-site)",
+        "experience.avior.date": "November 2017 – July 2022",
+        "experience.avior.from": "Barcelona, Venezuela",
+        "experience.avior.work1.desc": "Contributed to the development of Avior Airlines' official website, focused on ticket booking/purchase and API integration with the SABRE provider. Fully developed the ticket refund service.",
+        "experience.avior.work2.desc": "Set up an HTTPS and FTP server for the official web project's development, using Ubuntu Server on AWS EC2.",
+        "experience.avior.work3.desc": "Independently developed the \"Avior Calificaciones\" mobile app, allowing users to rate their satisfaction with the airline's service.",
+        "experience.avior.work4.desc": "Collaborated on an executive management dashboard application for the presidency, designed to consolidate and visualize reports from all departments in real time, enabling informed decision-making.",
+        "experience.avior.work5.desc": "Added real-time capabilities to the website by implementing SABRE provider APIs, after specialized training, to manage flight data, service stations and web check-in.",
+        "experience.avior.badges": ["C#", ".NET Framework", "SQL Server", "React", "Ionic", "MVC", "SABRE API"],
+        "experience.smartWork.title": "SmartWork",
+        "experience.smartWork.role": "Full Stack Developer (Remote)",
+        "experience.smartWork.date": "April 2020 – January 2021",
+        "experience.smartWork.from": "Quito, Ecuador",
+        "experience.smartWork.work1.desc": "Developed a REST API to manage client and business acquisitions, assigning locations and tools. Technologies: C#, .NET Framework, SQL Server.",
+        "experience.smartWork.work2.desc": "Created a back-office web platform for centralized management of users, locations and product catalogs, optimizing operations. Technologies: C# (.NET Framework), SQL Server, React.",
+        "experience.smartWork.work3.desc": "Developed a comprehensive mobile app to support logistics and sales operations, centralizing access to critical data and tools for field staff and managers. Technologies: React Native.",
+        "experience.smartWork.badges": ["C#", ".NET Framework", "SQL Server", "React", "React Native"],
+        "experience.satelca.title": "Satélites y Telecomunicaciones (Satelca)",
+        "experience.satelca.role": "Backend Developer (On-site)",
+        "experience.satelca.date": "May 2017 – November 2017",
+        "experience.satelca.from": "Lecheria, Venezuela",
+        "experience.satelca.work1.desc": "Designed and developed specialized libraries for GPS communication with imported devices, creating a unified vehicle tracking system that optimized fleet performance and enabled its distribution as a commercial service. Technologies: GSM Telephony (Digitel), C#, SQL Server.",
+        "experience.satelca.work2.desc": "Led the full development and implementation of an internal administrative system for collections and billing, planning its architecture and building it from scratch. Technologies: C#, .NET Framework, SQL Server.",
+        "experience.satelca.badges": ["C#", ".NET Framework", "SQL Server", "GSM Telephony (Digitel)"],
+        "experience.profesor.title": "Programming Teacher at Programate",
+        "experience.profesor.role": "PHP, JavaScript, CSS and React Teacher (On-site)",
+        "experience.profesor.date": "February 2020 – December 2022",
+        "experience.profesor.from": "Puerto La Cruz, Venezuela",
+        "experience.profesor.work1.desc": "Designed and taught beginner and intermediate courses in PHP, JavaScript, CSS and React.",
+        "experience.profesor.work2.desc": "Focused the training on giving students a solid understanding of backend programming with PHP and the ability to build complete web applications using this technology stack.",
+        "experience.profesor.badges": ["PHP", "JavaScript", "CSS", "React"],
+        "experience.soporte.title": "Antonio José de Sucre University Institute of Technology",
+        "experience.soporte.role": "IT Support Lead / Systems Technician (On-site)",
+        "experience.soporte.date": "March 2008 – May 2017",
+        "experience.soporte.from": "Puerto La Cruz, Venezuela",
+        "experience.soporte.work1.desc": "Managed and delivered comprehensive on-site and remote technical support for users, equipment (labs), networks and servers, performing preventive and corrective maintenance of the entire IT infrastructure.",
+        "experience.soporte.work2.desc": "Grew into the IT Support Lead role, expanding my responsibilities to supporting critical administrative and academic applications for all of the institution's campuses and regional branches.",
+        "experience.soporte.work3.desc": "Designed and delivered specialized server-level training focused on implementing and administering Active Directory on Windows Server 2012 R2.",
+        "experience.soporte.badges": ["Windows Server 2012 R2", "Active Directory", "Networking"],
+
+        // Habilidades (según CV)
+        "skills.title": "Technical Skills",
+        "skills.cat1.title": "Core Technologies",
+        "skills.cat1.row1.label": "Languages & Primary Backend",
+        "skills.cat1.row1.badges": ["C#", ".NET Framework", ".NET Core / .NET"],
+        "skills.cat1.row2.label": "Secondary Stack (JavaScript/TypeScript)",
+        "skills.cat1.row2.badges": ["JavaScript", "TypeScript", "Node.js", "NestJS"],
+        "skills.cat2.title": "Frontend & Fullstack",
+        "skills.cat2.row1.label": "Frameworks/Libraries",
+        "skills.cat2.row1.badges": ["Angular", "React", "Vue.js"],
+        "skills.cat2.row2.label": "Frontend Architecture",
+        "skills.cat2.row2.badges": ["Microfrontends", "Web Components"],
+        "skills.cat2.row3.label": "UI & Styling",
+        "skills.cat2.row3.badges": ["TailwindCSS", "Bootstrap", "Chakra UI", "MUI (Material UI)", "Angular Material"],
+        "skills.cat3.title": "Artificial Intelligence & LLMs",
+        "skills.cat3.row1.label": "AI Integrations",
+        "skills.cat3.row1.badges": ["LLM APIs (OpenAI, Anthropic Claude, Google Gemini)", "Function Calling / Tool Use", "Prompt Engineering"],
+        "skills.cat3.row2.label": "RAG (Retrieval-Augmented Generation)",
+        "skills.cat3.row2.badges": ["Embeddings", "Semantic search", "Document chunking"],
+        "skills.cat3.row3.label": "Vector Databases",
+        "skills.cat3.row3.badges": ["pgvector (PostgreSQL)"],
+        "skills.cat3.row4.label": "Frameworks",
+        "skills.cat3.row4.badges": ["LangChain", "Semantic Kernel (.NET)"],
+        "skills.cat3.row5.label": "Chatbots & Agents",
+        "skills.cat3.row5.badges": ["Conversational assistants with context memory", "Tool-using agents", "MCP (Model Context Protocol)"],
+        "skills.cat3.row6.label": "AI-assisted Development",
+        "skills.cat3.row6.badges": ["Claude Code", "GitHub Copilot"],
+        "skills.cat4.title": "Databases & ORM",
+        "skills.cat4.row1.label": "SQL",
+        "skills.cat4.row1.badges": ["SQL Server", "MySQL", "PostgreSQL", "SQLite"],
+        "skills.cat4.row2.label": "NoSQL & Cache",
+        "skills.cat4.row2.badges": ["MongoDB", "Redis"],
+        "skills.cat4.row3.label": "Vector",
+        "skills.cat4.row3.badges": ["pgvector", "Pinecone", "ChromaDB"],
+        "skills.cat4.row4.label": "ORM/Tools",
+        "skills.cat4.row4.badges": ["Entity Framework", "NHibernate", "Dapper", "Prisma", "GraphQL", "TypeORM", "SQLAlchemy"],
+        "skills.cat5.title": "Additional Ecosystems",
+        "skills.cat5.row1.label": "Python",
+        "skills.cat5.row1.badges": ["Flask", "FastAPI"],
+        "skills.cat6.title": "Cloud, DevOps & Infrastructure",
+        "skills.cat6.row1.label": "Cloud Platforms",
+        "skills.cat6.row1.badges": ["Google Cloud Platform (GCP)", "Azure DevOps", "AWS EC2", "Render", "Netlify"],
+        "skills.cat6.row2.label": "Cloud AI Services",
+        "skills.cat6.row2.badges": ["Azure OpenAI", "Google Vertex AI"],
+        "skills.cat6.row3.label": "CI/CD & Deployment",
+        "skills.cat6.row3.badges": ["Azure Pipelines", "GitHub Actions", "Docker"],
+        "skills.cat6.row4.label": "OS",
+        "skills.cat6.row4.badges": ["Linux"],
+        "skills.cat6.row5.label": "Quality",
+        "skills.cat6.row5.badges": ["SonarQube / SonarCloud"],
+        "skills.cat6.row6.label": "Observability & Tracing",
+        "skills.cat6.row6.badges": ["OpenTelemetry", "Grafana", "Azure Application Insights", "Dynatrace"],
+        "skills.cat7.title": "Methodologies & Practices",
+        "skills.cat7.row1.label": "Architectures",
+        "skills.cat7.row1.badges": ["Hexagonal", "DDD", "Microfrontends"],
+        "skills.cat7.row2.label": "Testing",
+        "skills.cat7.row2.badges": ["Unit (Vitest, Jest, xUnit)", "Integration", "E2E"],
+        "skills.cat7.row3.label": "Best Practices",
+        "skills.cat7.row3.badges": ["Code Review", "Performance Optimization", "Cybersecurity Analysis", "Feature Flags"],
+
+        // Experience Section
 
         // Cardinal
 
-        "experience.cardinal.title": "Cardinal Systems / Humanage",
-
-        "experience.cardinal.role":
-          "Software Developer .NET - Full-time (Remote)",
-
-        "experience.cardinal.date": "May 2026 – Present",
-
-        "experience.cardinal.from": "Buenos Aires, Argentina",
-
-        "experience.cardinal.work1.desc":
-          "Contribute to the development and maintenance of an enterprise HR and document management platform, directly impacting the optimization of internal processes and the end-user experience.",
-
-        "experience.cardinal.work2.desc":
-          "Participated in the evolution of dynamic form solutions, incorporating new capabilities that streamlined the capture, validation, and traceability of information across different business processes.",
-
-        "experience.cardinal.work3.desc":
-          "Strengthened document protection and access control mechanisms, raising security standards and ensuring the integrity and confidentiality of corporate information.",
-
-        "experience.cardinal.work4.desc":
-          "Collaborated in the design and implementation of cybersecurity-oriented services, integrating capabilities that reinforced the protection of the organization's applications and digital assets.",
-
-        "experience.cardinal.work5.desc":
-          "Actively participated in building new products, working alongside multidisciplinary teams to translate business requirements into high-value solutions for clients.",
-
         // LiveLify
-
-        "experience.live.title": "LiveLify / Free Method",
-
-        "experience.live.role": "Full Stack Developer - Freelance (Remote)",
-
-        "experience.live.date": "June 2025 – January 2026",
-
-        "experience.live.from": "Santiago, Chile",
-
-        "experience.live.work1.desc":
-          "Designed and developed the product's core from scratch: an API that underpins the platform's entire business logic. Applied advanced design principles to ensure the system was maintainable, decoupled, and ready to scale with business growth.",
-
-        "experience.live.work2.desc":
-          "Led the frontend architecture decisions, ensuring a fluid and coherent user experience. The clear separation of concerns between layers left the door open for future mobile app development.",
-
-        "experience.live.work3.desc":
-          "Developed a sales-oriented landing page, prioritizing conversion, performance, and search engine visibility. The result was a fast, accessible page optimized for acquisition campaigns.",
-
-        "experience.live.work4.desc":
-          "Defined and executed the complete cloud infrastructure and deployment strategy, automating environments, managing domains, and establishing delivery pipelines that guarantee consistency and reliability on every release.",
 
         // ACL - ACHS
 
-        "experience.acl.title": "ACL - ACHS",
-
-        "experience.acl.role": "Full Stack Developer - Full-time (Remote)",
-
-        "experience.acl.date": "October 2021 – March 2025",
-
-        "experience.acl.from": "Santiago, Chile",
-
-        "experience.acl.work1.desc":
-          "Led the evolution of a critical medical scheduling platform used by over 1,000 companies and 5,000 users. My main achievement was directing the complete migration to the latest framework version, significantly improving performance, reducing technical debt, and enabling a robust continuous delivery pipeline.",
-
-        "experience.acl.work2.desc":
-          "Optimized the integration with the external patient data provider, improving response handling and error management. The result was a notable reduction in unhandled failures and greater system reliability under adverse scenarios.",
-
-        "experience.acl.work3.desc":
-          "Developed UI components for medical appointment and booking management, and led code quality improvement initiatives across the codebase, increasing maintainability and reducing accumulated technical debt.",
-
-        "experience.acl.work4.desc":
-          "Identified and resolved critical performance issues in the continuous integration pipelines, reducing execution times and improving the stability of the delivery process.",
-
-        "experience.acl.work5.desc":
-          "Contributed to the design and implementation of the corporate unified identity system (ACHS Virtual), based on a microservices architecture. Responsible for the services that centralized authentication and authorization for the entire organization, ensuring security and scalability.",
-
-        "experience.acl.work6.desc":
-          "As part of the maintenance team, diagnosed and resolved complex issues in critical corporate applications. Performed deep optimizations on database queries and refactored legacy modules, improving system stability and response times.",
-
-        "experience.acl.work7.desc":
-          "Established and enforced software quality standards. Designed testing strategies, implemented static code analysis, and led code reviews focused on security and performance, elevating the overall robustness of delivered software.",
-
         // Politécnico Santiago Mariño
-
-        "experience.psm.title":
-          "Santiago Mariño Polytechnic University Institute",
-
-        "experience.psm.role":
-          "IT Technician & Full Stack Developer - Freelance (Hybrid)",
-
-        "experience.psm.date": "November 2022 – April 2025",
-
-        "experience.psm.from": "Barcelona, Venezuela",
-
-        "experience.psm.work1.desc":
-          "Designed and led the development of the university's new unified portal, implementing an internal content management system that allows each campus to manage its information autonomously while maintaining a consistent visual identity.",
-
-        "experience.psm.work2.desc":
-          "Conceived and built an administrative suite for financial and academic management, automating critical processes such as enrollments, cash control, and fee assignment that previously required manual intervention.",
-
-        "experience.psm.work3.desc":
-          "Act as database and systems administrator, optimizing data processes and managing institutional infrastructure. Ensure high service availability and provide specialized technical support.",
-
-        "experience.psm.work4.desc":
-          "Developed a local network academic query application, allowing students to access grades, schedules, and academic history quickly and reliably without depending on external connectivity.",
-
-        "experience.psm.work5.desc":
-          "Performed advanced technical support and database administration functions, optimizing critical processes and assisting in the management of local server infrastructure.",
 
         // Boitas.com
 
-        "experience.boitas.title": "Boitas.com",
-
-        "experience.boitas.role": "Full Stack Developer - Full-time (Remote)",
-
-        "experience.boitas.date": "May 2021 – October 2021",
-
-        "experience.boitas.from": "Mexico City, Mexico",
-
-        "experience.boitas.work1.desc":
-          "Developed key features for the e-commerce and booking platform, incorporating high-performance search capabilities over large data volumes that substantially improved the user experience.",
-
-        "experience.boitas.work2.desc":
-          "Built the platform's internal administration panel, creating an intuitive interface with efficient operations for bulk management of orders, reservations, and system configurations.",
-
-        "experience.boitas.work3.desc":
-          "Identified and resolved a critical bottleneck in the email notification service, redesigning the sending flow architecture to ensure reliability and scalability under high volumes.",
-
         // Camin Global
-
-        "experience.camin.title": "Camin Global",
-
-        "experience.camin.role": "Frontend Developer - Freelance (Hybrid)",
-
-        "experience.camin.date": "January 2021 – March 2022",
-
-        "experience.camin.from": "Lecheria, Venezuela",
-
-        "experience.camin.work1.desc":
-          "Led the frontend development of the official MRW website from design to implementation, prioritizing a clear and fluid user experience for shipment tracking and service presentation.",
-
-        "experience.camin.work2.desc":
-          "Executed a comprehensive web performance optimization, applying advanced resource reduction techniques and restructuring tracking API integrations to improve efficiency and response speed.",
-
-        "experience.camin.work3.desc":
-          "Managed the complete production deployment of the solution, from server and database configuration to the frontend go-live, ensuring a stable and functional launch.",
 
         // Avior Airlines
 
-        "experience.avior.title": "Avior Airlines",
-
-        "experience.avior.role": "Full Stack Developer - Full-time (In-person)",
-
-        "experience.avior.date": "November 2017 – July 2022",
-
-        "experience.avior.from": "Barcelona, Venezuela",
-
-        "experience.avior.work1.desc":
-          "Was a key developer on the booking and ticket purchase system for the official website. Designed integrations with the global air distribution provider and fully developed the refunds module, a critical and business-sensitive component.",
-
-        "experience.avior.work2.desc":
-          "Configured and secured the initial cloud development infrastructure, establishing the servers and access and security protocols that supported the technical team's work.",
-
-        "experience.avior.work3.desc":
-          "Fully developed the service rating mobile application, enabling passengers to evaluate their experience and providing the airline with valuable real-time feedback.",
-
-        "experience.avior.work4.desc":
-          "Conceived and developed a Business Intelligence executive dashboard for the airline's presidency, consolidating reports from all departments to facilitate KPI visualization and strategic decision-making.",
-
-        "experience.avior.work5.desc":
-          "Participated in technical training for integration with the global air distribution provider, acquiring the expertise needed to ensure real-time communication of flight availability and web check-in.",
-
         // SmartWork
-
-        "experience.smartWork.title": "SmartWork",
-
-        "experience.smartWork.role":
-          "Full Stack Developer - Full-time (Remote)",
-
-        "experience.smartWork.date": "April 2020 – January 2021",
-
-        "experience.smartWork.from": "Quito, Ecuador",
-
-        "experience.smartWork.work1.desc":
-          "Designed and developed the central API for managing client acquisitions, locations, and tools, with a focus on clear contracts, efficient operations, and ease of integration.",
-
-        "experience.smartWork.work2.desc":
-          "Built a back-office web platform for centralized user, location, and catalog management, with a clear separation of concerns between the business layer and the interface.",
-
-        "experience.smartWork.work3.desc":
-          "Developed a mobile application for field logistics and sales operations, centralizing access to critical data, tools, and resources to improve staff productivity.",
 
         // Satelca
 
-        "experience.satelca.title":
-          "Satellites and Telecommunications (Satelca)",
-
-        "experience.satelca.role": "Backend Developer - Full-time (In-person)",
-
-        "experience.satelca.date": "May 2017 – November 2017",
-
-        "experience.satelca.from": "Lecheria, Venezuela",
-
-        "experience.satelca.work1.desc":
-          "Researched, developed, and validated a communication solution for GPS vehicle tracking devices, enabling the company to offer a reliable and scalable location service.",
-
-        "experience.satelca.work2.desc":
-          "Performed the initial design and technical planning for a billing and collections administrative system, laying the foundation to automate key financial processes within the organization.",
-
         // Profesor
 
-        "experience.profesor.title": "Programming Teacher",
-
-        "experience.profesor.role":
-          "PHP, JavaScript, CSS and React Instructor - Freelance (In-person)",
-
-        "experience.profesor.date": "February 2020 – December 2022",
-
-        "experience.profesor.from": "Puerto La Cruz, Venezuela",
-
-        "experience.profesor.work1.desc":
-          "Designed and taught basic and intermediate web development courses, adapting content to different student profiles and learning paces.",
-
-        "experience.profesor.work2.desc":
-          "Focused training on providing students with a solid understanding of backend development and the ability to build complete, functional web applications, preparing them for the job market.",
-
         // Soporte IT
-
-        "experience.soporte.title":
-          "Antonio José de Sucre University Institute of Technology",
-
-        "experience.soporte.role":
-          "IT Support Lead / Systems Architect - Full-time (In-person)",
-
-        "experience.soporte.date": "March 2008 – May 2017",
-
-        "experience.soporte.from": "Puerto La Cruz, Venezuela",
-
-        "experience.soporte.work1.desc":
-          "Managed comprehensive technical support across multiple campuses, implementing preventive and corrective maintenance strategies that reduced downtime and improved institutional service availability.",
-
-        "experience.soporte.work2.desc":
-          "Promoted to lead the support area, providing advanced-level assistance for administrative and academic applications, and training internal staff in server administration, strengthening the department's capabilities.",
 
         // --- INGLÉS (en) ---
 
@@ -1265,8 +826,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         "projects.psm.date": "March 2024 - October 2025",
 
-        "experience.psm.from": "Barcelona, Venezuela",
-
         "projects.psm.desc1":
           "Led the development of the university's unified official website, consolidating all campuses into a single portal with a management system that allows each section to administer its content autonomously.",
 
@@ -1283,8 +842,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "projects.camin.link": "Visit project",
 
         "projects.camin.date": "January 2021 – March 2022",
-
-        "experience.camin.from": "Lecheria, Venezuela",
 
         "projects.camin.desc1":
           "Responsible for the complete development of MRW's official website, from initial design to final implementation, modernizing the brand's digital presence with a functional and attractive platform.",
@@ -1305,8 +862,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "projects.avior.link": "Visit project",
 
         "projects.avior.date": "November 2017 – July 2022",
-
-        "experience.avior.from": "Barcelona, Venezuela",
 
         "projects.avior.desc1":
           "Core member of the development team for the official booking and ticket purchase website, ensuring a fluid and secure user experience at every stage of the process.",
@@ -1375,327 +930,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Skills
 
-        "skills.title": "Skills",
-
-        "skills.cat1.title": "Languages & Backend",
-
-        "skills.cat1.row1.label": "Primary Backend (.NET)",
-
-        "skills.cat1.row1.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          ".NET Core",
-
-          ".NET",
-        ],
-
-        "skills.cat1.row2.label": "Secondary Backend (JS/TS)",
-
-        "skills.cat1.row2.badges": [
-          "JavaScript",
-
-          "TypeScript",
-
-          "Node.js",
-
-          "NestJS",
-        ],
-
-        "skills.cat1.row3.label": "Additional Backend (Python)",
-
-        "skills.cat1.row3.badges": ["Python", "Flask", "FastAPI"],
-
-        "skills.cat2.title": "Frontend",
-
-        "skills.cat2.row1.label": "Frameworks & Libraries",
-
-        "skills.cat2.row1.badges": ["React", "Vue.js"],
-
-        "skills.cat2.row2.label": "UI & Styling",
-
-        "skills.cat2.row2.badges": [
-          "TailwindCSS",
-
-          "Bootstrap",
-
-          "Chakra UI",
-
-          "MUI (Material UI)",
-        ],
-
-        "skills.cat3.title": "Databases & ORM",
-
-        "skills.cat3.row1.label": "SQL",
-
-        "skills.cat3.row1.badges": [
-          "SQL Server",
-
-          "MySQL",
-
-          "PostgreSQL",
-
-          "SQLite",
-        ],
-
-        "skills.cat3.row2.label": "NoSQL & Cache",
-
-        "skills.cat3.row2.badges": ["MongoDB", "Redis"],
-
-        "skills.cat3.row3.label": "ORM & Tools",
-
-        "skills.cat3.row3.badges": [
-          "Entity Framework",
-
-          "Dapper",
-
-          "Prisma",
-
-          "TypeORM",
-
-          "SQLAlchemy",
-
-          "GraphQL",
-        ],
-
-        "skills.cat4.title": "Cloud & Infrastructure",
-
-        "skills.cat4.row1.label": "Cloud Platforms",
-
-        "skills.cat4.row1.badges": [
-          "Google Cloud Platform (GCP)",
-
-          "Azure",
-
-          "AWS EC2",
-
-          "Render",
-
-          "Netlify",
-        ],
-
-        "skills.cat4.row2.label": "Observability & Tracing",
-
-        "skills.cat4.row2.badges": [
-          "OpenTelemetry",
-
-          "Grafana",
-
-          "Azure Application Insights",
-
-          "Dynatrace",
-        ],
-
-        "skills.cat5.title": "DevOps & Deployment",
-
-        "skills.cat5.row1.label": "CI/CD",
-
-        "skills.cat5.row1.badges": ["Azure Pipelines", "Azure DevOps"],
-
-        "skills.cat5.row2.label": "Containerization",
-
-        "skills.cat5.row2.badges": ["Docker"],
-
-        "skills.cat5.row3.label": "Code Quality",
-
-        "skills.cat5.row3.badges": ["SonarQube"],
-
-        "skills.cat5.row4.label": "Operating Systems",
-
-        "skills.cat5.row4.badges": ["Linux"],
-
-        "skills.cat6.title": "Methodologies & Best Practices",
-
-        "skills.cat6.row1.label": "Architectures",
-
-        "skills.cat6.row1.badges": ["Hexagonal", "DDD"],
-
-        "skills.cat6.row2.label": "Testing",
-
-        "skills.cat6.row2.badges": ["Unit", "Integration", "E2E"],
-
-        "skills.cat6.row3.label": "Development Practices",
-
-        "skills.cat6.row3.badges": [
-          "Code Review",
-
-          "Performance Optimization",
-
-          "Cybersecurity Analysis",
-        ],
-
         // Footer
 
         "footer.rights": "Luis Eduardo Rondón. All rights reserved.",
 
         "tech.label": "Technologies:",
-
-        "experience.cardinal.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          ".NET Core",
-
-          "MongoDB",
-
-          "SQL Server",
-
-          "NHibernate",
-
-          "Internet Information Services (IIS)",
-        ],
-
-        "experience.live.badges": [
-          "Node.js",
-
-          "NestJS",
-
-          "React",
-
-          "TailwindCSS",
-
-          "PostgreSQL",
-
-          "Prisma",
-
-          "Docker",
-
-          "Arquitectura Hexagonal",
-
-          "Google Cloud Platform (GCP)",
-
-          "Firebase",
-        ],
-
-        "experience.acl.badges": [
-          "C#",
-
-          ".NET Core",
-
-          "Dapper",
-
-          "TypeScript",
-
-          "Node.js",
-
-          "NestJS",
-
-          "Testing (Xunit, Jest)",
-
-          "React",
-
-          "Chakra UI",
-
-          "SQL Server",
-
-          "PostgreSQL",
-
-          "Azure DevOps (CI/CD)",
-
-          "Docker",
-
-          "SonarQube",
-
-          "SendGrid",
-
-          "SalesForce",
-        ],
-
-        "experience.psm.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "ADO NET",
-
-          "React",
-
-          "SQL Server",
-
-          "MVC",
-
-          "TailwindCSS",
-
-          "Active Directory",
-
-          "IpFire",
-
-          "Windows Server",
-        ],
-
-        "experience.boitas.badges": [
-          "Node.js",
-
-          "Vue.js",
-
-          "GraphQL",
-
-          "MongoDB",
-
-          "Elasticsearch",
-
-          "SendGrid",
-        ],
-
-        "experience.camin.badges": ["Vue.js", "Nuxt.js", "MySQL", "GoDaddy"],
-
-        "experience.avior.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "React",
-
-          "SQL Server",
-
-          "AWS EC2",
-
-          "Ubuntu Server",
-
-          "Ionic",
-
-          "Sabre API",
-        ],
-
-        "experience.smartWork.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "Entity Framework",
-
-          "SQL Server",
-
-          "React",
-
-          "React Native",
-        ],
-
-        "experience.satelca.badges": [
-          "C#",
-
-          ".NET Framework",
-
-          "SQL Server",
-
-          "GSM Telephony (Digitel)",
-
-          "GPS devices",
-        ],
-
-        "experience.profesor.badges": ["PHP", "JavaScript", "CSS", "React"],
-
-        "experience.soporte.badges": [
-          "Windows Server",
-
-          "Active Directory",
-
-          "SQL Server",
-
-          "Networks",
-        ],
 
         "projects.glucose.badges": ["Python", "Flask", "PostgreSQL"],
 
